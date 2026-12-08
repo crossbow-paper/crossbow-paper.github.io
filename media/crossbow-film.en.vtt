@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.560 --> 00:00:02.523
+Follow the tips of the windmill blades.
+
+00:00:02.813 --> 00:00:05.757
+In D4RT’s depth map,
+the tips blend into the sky.
+
+00:00:06.047 --> 00:00:09.844
+CROSSBOW recovers their outline
+with the same frozen decoder.
+
+00:00:10.134 --> 00:00:11.753
+Where does that detail come from?
+
+00:00:13.507 --> 00:00:16.920
+We read out the same frozen
+D4RT representation two ways.
+
+00:00:17.210 --> 00:00:21.388
+First, we upsample a 256 × 256 prediction.
+
+00:00:21.678 --> 00:00:24.601
+Then we query the decoder
+directly at 1920 × 1080.
+
+00:00:24.891 --> 00:00:29.200
+Both D4RT readouts blur the tripod.
+Its shape is clearer with CROSSBOW.
+
+00:00:30.407 --> 00:00:34.758
+D4RT stores each frame
+on a 16 × 16 spatial token grid.
+
+00:00:35.048 --> 00:00:40.190
+For global attention, doubling each side
+gives sixteen times as many token pairs.
+
+00:00:40.480 --> 00:00:43.914
+High-resolution supervision
+for moving scenes is scarce.
+
+00:00:44.204 --> 00:00:49.218
+Could we keep global video reasoning and
+recover fine detail from individual frames?
+
+00:00:50.407 --> 00:00:54.823
+We visualized the same frame at all
+forty blocks of the frozen encoder.
+
+00:00:55.113 --> 00:01:00.318
+Early blocks group regions by appearance. The
+middle blocks reveal a depth-like ordering.
+
+00:01:00.535 --> 00:01:02.107
+Later, that pattern fades.
+
+00:01:02.317 --> 00:01:06.221
+To target that geometry,
+CROSSBOW-S refines three middle blocks.
+
+00:01:06.430 --> 00:01:10.057
+CROSSBOW-L extends this to nine blocks
+across the encoder.
+
+00:01:10.245 --> 00:01:15.216
+In both, tokens attend to frozen DINOv3
+features from their two frames.
+
+00:01:15.353 --> 00:01:19.087
+A gate starts at zero and learns
+how much of each update to add.
+
+00:01:19.377 --> 00:01:23.878
+We train only the refinement modules,
+using D4RT’s original supervision.
+
+00:01:24.168 --> 00:01:28.776
+Frozen video attention shares the detail.
+The same decoder reads it out.
+
+00:01:29.973 --> 00:01:33.643
+Follow the lower edge of the toy
+car where the wheels meet the road.
+
+00:01:33.933 --> 00:01:37.325
+In the city scene,
+follow the narrow spires against the sky.
+
+00:01:37.615 --> 00:01:41.668
+On the lakeshore, the outline stays
+clear as the cat pushes off the ledge.
+
+00:01:42.873 --> 00:01:46.521
+The same representation yields
+a three-dimensional point map.
+
+00:01:46.811 --> 00:01:51.142
+Orbiting the reconstructions reveals
+the gap behind the moving wallabies.
+
+00:01:52.340 --> 00:01:57.588
+We can also accumulate point maps over time.
+This scene follows a bird through takeoff.
+
+00:01:57.878 --> 00:02:02.315
+In the enlarged region, CROSSBOW separates
+the raised wing from the background.
+
+00:02:03.507 --> 00:02:06.163
+The decoder also follows points through time.
+
+00:02:06.453 --> 00:02:09.888
+Both methods get the same 720 queries.
+
+00:02:10.178 --> 00:02:14.039
+Each trail connects successive
+visible positions in three dimensions.
+
+00:02:15.240 --> 00:02:20.595
+Surface normals encode local orientation.
+Look at the basketball player’s fingers.
+
+00:02:20.885 --> 00:02:25.365
+On the octopus arm, the matched crops show
+the rows of suckers along its surface.
+
+00:02:26.533 --> 00:02:29.392
+Compare the four depth maps
+along the moving wingtips.
+
+00:02:32.933 --> 00:02:35.173
+Look through the gaps
+between the curling arms.
+
+00:02:39.333 --> 00:02:41.583
+Watch the cat’s paws clear the stone ledge.
+
+00:02:45.733 --> 00:02:49.317
+Follow the edges of the toy car
+and the adult’s moving legs.
+
+00:02:52.133 --> 00:02:54.927
+Watch the ball enter the frame
+ahead of the running dog.
+
+00:02:58.533 --> 00:03:01.008
+Compare the fine gaps between the palm fronds.
+
+00:03:04.933 --> 00:03:08.923
+The four point maps rotate together.
+Follow the blades as they turn.
+
+00:03:11.333 --> 00:03:15.344
+Watch the two animals separate
+from the hillside as the camera moves.
+
+00:03:17.733 --> 00:03:20.294
+Follow the runner past
+the benches and the fence.
+
+00:03:24.133 --> 00:03:27.952
+Look at the space between the toy
+car and the adult walking beside it.
+
+00:03:30.533 --> 00:03:34.331
+Compare the depth between the hand,
+the face, and the distant building.
+
+00:03:36.933 --> 00:03:41.712
+The oblique view reveals how each model
+places the palm crowns above the sand.
+
+00:03:43.373 --> 00:03:48.557
+Across seven benchmarks, scale-aligned
+depth error falls by five percent on average.
+
+00:03:48.847 --> 00:03:54.266
+Sintel shows the largest relative reduction.
+Two datasets have small increases.
+
+00:03:54.556 --> 00:03:59.335
+Across four point-map benchmarks,
+mean L1 error falls by seven percent.
+
+00:04:00.540 --> 00:04:05.148
+Could the data explain the gains? We varied
+which weights to train on the same data.
+
+00:04:05.438 --> 00:04:10.217
+Decoder fine-tuning raises depth error.
+Full fine-tuning brings a small gain.
+
+00:04:10.507 --> 00:04:16.011
+The three-block refiner has lower depth error
+with 20.8 million trainable parameters.
+
+00:04:16.301 --> 00:04:19.658
+Look at the narrow boundaries
+against the sky in the street scene.
+
+00:04:20.840 --> 00:04:25.299
+For three refinement blocks, placement
+in the middle gives the lowest depth error.
+
+00:04:25.589 --> 00:04:29.215
+A learned gate improves on adding
+the full update from the start.
+
+00:04:29.505 --> 00:04:36.993
+Raising image resolution from 256 to 512
+helps. At 720, the gain levels off.
+
+00:04:38.207 --> 00:04:41.705
+What changes when we go from three
+refinement blocks to nine?
+
+00:04:41.995 --> 00:04:47.051
+Look at the fence wire and the gaps between
+the bench slats, all read by the same decoder.
+
+00:04:48.240 --> 00:04:53.424
+Explore the synchronized predictions and
+rotate the 3D scenes on the project page.
+
