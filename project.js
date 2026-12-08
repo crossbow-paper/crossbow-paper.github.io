@@ -255,22 +255,16 @@
     if (hit && !activeScene) chooseScene(sceneButtons[0]);
     else schedule();
   },'100px');
-  const films = {
-    main:{file:'crossbow-film',poster:'film-poster',chapters:[[0.0,"Opening comparison"],[13.066667,"Testing the decoder"],[49.966667,"Inside the encoder"],[66.1,"Gated refinement"],[89.533333,"Video depth"],[102.433333,"3D reconstructions"],[123.066667,"3D tracks"],[134.8,"Surface normals"],[146.133333,"Depth"],[184.533333,"Point maps"],[222.933333,"Benchmark results"],[240.1,"Training ablation"],[260.4,"Design ablations"]]},
-    normals:{file:'surface-normals',poster:'surface-normals-poster',chapters:[[0,'Octopus'],[4.8,'Judo']]}
-  };
+  const filmChapters = [[0.0,"Opening comparison"],[13.066667,"Testing the decoder"],[49.966667,"Inside the encoder"],[66.1,"Gated refinement"],[89.533333,"Video depth"],[102.433333,"3D reconstructions"],[123.066667,"3D tracks"],[134.8,"Surface normals"],[146.133333,"Depth"],[184.533333,"Point maps"],[222.933333,"Benchmark results"],[240.1,"Training ablation"],[260.4,"Design ablations"]];
   const film = $('#film-video');
   const filmStatus = $('#film-status');
-  const filmRevision = new URL($('source',film).src).search;
-  const filmAsset = filename => 'media/' + filename + filmRevision;
-  function captionURL(name) {
-    const local = window.crossbowCaptions?.[name];
-    if (location.protocol === 'file:' && local) return URL.createObjectURL(new Blob([local],{type:'text/vtt'}));
-    return filmAsset(name+'.en.vtt');
+  const filmSource = $('source',film).src;
+  const captionTrack = $('track',film);
+  const offlineCaptions = window.crossbowCaptions?.['crossbow-film'];
+  if (location.protocol === 'file:' && offlineCaptions) {
+    captionTrack.src = URL.createObjectURL(new Blob([offlineCaptions], {type:'text/vtt'}));
   }
-  let activeFilm = 'main', caption = captionURL(films.main.file);
-  $('track',film).src = caption;
-  const filmTrack = $('track',film).track;
+  const filmTrack = captionTrack.track;
   const captionStrip = $('#film-captions');
   if (filmTrack && window.CSS?.supports('selector(video::cue)')) {
     function showFilmCaptions() {
@@ -303,41 +297,38 @@
     chapterBar.querySelector('[aria-current]')?.removeAttribute('aria-current');
     active.setAttribute('aria-current','true');
   }
-  function setChapters() {
-    pendingChapter = null;
-    filmStatus.textContent = '';
-    const buttons = films[activeFilm].chapters.map(([time,title]) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = title;
-      button.dataset.time = String(time);
-      button.setAttribute('aria-controls',film.id);
-      button.addEventListener('click', () => seekChapter(time));
-      return button;
-    });
-    chapterBar.replaceChildren(...buttons);
-    chapterBar.hidden = false;
-    markChapter(0);
-  }
-  setChapters();
+  const chapterButtons = filmChapters.map(([time,title]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = title;
+    button.dataset.time = String(time);
+    button.setAttribute('aria-controls',film.id);
+    button.addEventListener('click', () => seekChapter(time));
+    return button;
+  });
+  chapterBar.replaceChildren(...chapterButtons);
+  chapterBar.hidden = false;
+  markChapter(0);
   let seekGeneration = 0;
-  const filmBlobs = new Map();
-  function wholeFilm(key) {
-    if (!filmBlobs.has(key)) {
-      const req = fetch(filmAsset(films[key].file+'.mp4')).then(response => {
+  let bufferedFilm;
+  function wholeFilm() {
+    if (!bufferedFilm) {
+      bufferedFilm = fetch(filmSource).then(response => {
         if (!response.ok) throw new Error('Could not load the film.');
         return response.blob();
-      }).then(blob => URL.createObjectURL(blob)).catch(error => { filmBlobs.delete(key); throw error; });
-      filmBlobs.set(key,req);
+      }).then(blob => URL.createObjectURL(blob)).catch(error => {
+        bufferedFilm = null;
+        throw error;
+      });
     }
-    return filmBlobs.get(key);
+    return bufferedFilm;
   }
   function seekChapter(target) {
-    const key = activeFilm, generation = ++seekGeneration;
+    const generation = ++seekGeneration;
     pendingChapter = target;
     markChapter(target);
     filmStatus.textContent = '';
-    const current = () => activeFilm === key && seekGeneration === generation;
+    const current = () => seekGeneration === generation;
     function seek() {
       if (!current()) return;
       film.currentTime = target;
@@ -355,7 +346,7 @@
       // A complete local media source makes a selected chapter seekable there too.
       filmStatus.textContent = 'Loading the selected chapter…';
       try {
-        const url = await wholeFilm(key);
+        const url = await wholeFilm();
         if (!current()) return;
         film.addEventListener('loadedmetadata',seek,{once:true});
         film.src = url; film.load();
@@ -373,20 +364,6 @@
   const syncChapter = () => markChapter(pendingChapter ?? film.currentTime);
   film.addEventListener('timeupdate', syncChapter);
   film.addEventListener('seeked', syncChapter);
-  $$('[data-film]').forEach(button => button.addEventListener('click', () => {
-    const key = button.dataset.film; if (activeFilm === key) return;
-    const resume = !film.paused, captionsOn = film.textTracks[0]?.mode === 'showing';
-    const meta = films[key]; activeFilm = key; ++seekGeneration; setChapters();
-    film.pause(); film.removeAttribute('src'); if (caption.startsWith('blob:')) URL.revokeObjectURL(caption); caption = captionURL(meta.file);
-    film.poster = filmAsset(meta.poster+'.webp');
-    for (const title of $$('[data-film-title]')) {
-      title.setAttribute('aria-hidden', String(title.dataset.filmTitle !== key));
-    }
-    $('source',film).src = filmAsset(meta.file+'.mp4'); $('track',film).src = caption;
-    setPressed($$('[data-film]'),'film',key); film.load();
-    if (captionsOn && film.textTracks[0]) film.textTracks[0].mode = 'showing';
-    if (resume) film.play().catch(() => {});
-  }));
   inView(film, visible => { if (!visible && !film.paused) film.pause(); });
   document.addEventListener('visibilitychange', () => { syncHero(); schedule(); if (document.hidden) film.pause(); });
   const copy = $('#copy-cite');
