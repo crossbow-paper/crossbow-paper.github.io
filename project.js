@@ -204,7 +204,7 @@
     activeScene = button.dataset.sceneId; lab.dataset.scene = sceneKey;
     aspect = Number(button.dataset.nativeWidth)/Number(button.dataset.nativeHeight);
     lab.style.setProperty('--frame-ratio',String(aspect));
-    const label = button.textContent.trim();
+    const label = button.getAttribute('aria-label') ?? button.textContent.trim();
     canvas.setAttribute('aria-label',label+' synchronized D4RT and CROSSBOW depth comparison');
     setPressed(sceneButtons,'scene',sceneKey);
     sceneLoading.style.setProperty('--scene-preview', `url("${$('img',button).src}")`);
