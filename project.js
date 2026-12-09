@@ -22,7 +22,7 @@
     else hero.pause();
   }
   heroButton.addEventListener('click', () => { heroWanted = hero.paused; syncHero(); });
-  ['play', 'pause'].forEach(event => hero.addEventListener(event, () => showPlayState(heroButton, !hero.paused, 'running dog sequence')));
+  ['play', 'pause'].forEach(event => hero.addEventListener(event, () => showPlayState(heroButton, !hero.paused, 'reconstruction teaser')));
   inView(hero, visible => { heroVisible = visible; syncHero(); });
 
   const lab = $('#lab'), canvas = $('#depth-display'), ctx = canvas.getContext('2d');
