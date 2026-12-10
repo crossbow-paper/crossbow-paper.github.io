@@ -14,7 +14,7 @@
   <title>CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction</title>
   <link rel="icon" href="assets/bow-emoji.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="explorer/viewer_assets/vendor/typography.css">
-  <link rel="stylesheet" href="style.css?v=9365ea7743">
+  <link rel="stylesheet" href="style.css?v=6e093ddcd4">
   <noscript><style>.scene-loading{display:none}</style></noscript>
   <script defer src="explorer/viewer_assets/vendor/fzstd.min.js"></script>
   <script defer src="explorer/viewer_assets/vendor/fflate.min.js"></script>
@@ -24,7 +24,7 @@
   <script defer src="assets/captions.js?v=7467cd9420"></script>
   <script defer src="navigation.js"></script>
   <script defer src="depth-sweep.js"></script>
-  <script defer src="surface-normals.js?v=6c57625bc7"></script>
+  <script defer src="surface-normals.js?v=b22d5b0544"></script>
   <script defer src="architecture-motion.js?v=9ad22f7afb"></script>
   <script defer src="project.js?v=960aad8388" data-frame-revision="0d10e107f0"></script>
 </head>
@@ -162,25 +162,44 @@
    <button type="button" data-normal-scene="dog" data-size="1920,1080" data-frame="1" data-box="432,497,747,875" aria-label="Dog in a field" title="Dog in a field" aria-pressed="false"><img src="assets/surface-normals/dog/thumb.webp" width="72" height="44" loading="lazy" alt=""></button>
  </div>
  </div>
- <table class="normal-comparison" aria-label="Basketball, frame 44, surface normal comparison" style="--full-aspect:1.8962962963;--crop-x:57.51953125%;--crop-y:67.96296296%;--crop-width:14.0625%;--crop-height:30%;--detail-aspect:0.88888889">
+ <noscript><style>.normal-controls,.normal-scenes,.normal-view canvas{display:none!important}.normal-region{visibility:visible!important;left:57.51953125%;top:67.96296296%;width:14.06250000%;height:30.00000000%}</style></noscript>
+ <table class="normal-comparison" aria-label="Basketball surface-normal video comparison" style="--full-aspect:1.8962962963;--full-fit:100%;--detail-aspect:0.8888888889">
   <colgroup><col class="normal-row-label"><col span="3"></colgroup>
-  <thead><tr><td></td><th scope="col">Input frame</th><th scope="col">D4RT</th><th scope="col">CROSSBOW</th></tr></thead>
+  <thead><tr><td></td><th scope="col">RGB input</th><th scope="col">D4RT</th><th scope="col">CROSSBOW</th></tr></thead>
   <tbody>
     <tr class="normal-row-full">
-     <th scope="row">Full frame</th>
-     <td><a class="normal-image" data-normal-method="input" data-normal-view="full" href="assets/surface-normals/basketball/input-full.webp" aria-label="Open Basketball, frame 44, RGB input, full frame"><img src="assets/surface-normals/basketball/input-full.webp" alt="Basketball, frame 44, RGB input, full frame" width="2048" height="1080" loading="lazy" decoding="async"><span class="normal-region" aria-hidden="true"></span></a></td>
-     <td><a class="normal-image" data-normal-method="d4rt" data-normal-view="full" href="assets/surface-normals/basketball/d4rt-full.webp" aria-label="Open Basketball, frame 44, D4RT surface normals, full frame"><img src="assets/surface-normals/basketball/d4rt-full.webp" alt="Basketball, frame 44, D4RT surface normals, full frame" width="2048" height="1080" loading="lazy" decoding="async"><span class="normal-region" aria-hidden="true"></span></a></td>
-     <td><a class="normal-image" data-normal-method="crossbow" data-normal-view="full" href="assets/surface-normals/basketball/crossbow-full.webp" aria-label="Open Basketball, frame 44, CROSSBOW surface normals, full frame"><img src="assets/surface-normals/basketball/crossbow-full.webp" alt="Basketball, frame 44, CROSSBOW surface normals, full frame" width="2048" height="1080" loading="lazy" decoding="async"><span class="normal-region" aria-hidden="true"></span></a></td>
+      <th scope="row">Full frame</th>
+      <td><div class="normal-frame-stage"><div class="normal-view" id="normal-video-cell"><canvas data-method="0" width="640" height="338" role="img" aria-label="RGB input, full frame"></canvas><noscript><a href="assets/surface-normals/basketball/input-full.webp"><img loading="lazy" src="assets/surface-normals/basketball/input-full.webp" width="2048" height="1080" alt="Basketball, frame 44, RGB input, full frame"></a></noscript><span class="normal-region" aria-hidden="true"></span></div></div></td>
+      <td><div class="normal-frame-stage"><div class="normal-view"><canvas data-method="1" width="640" height="338" role="img" aria-label="D4RT surface normals, full frame"></canvas><noscript><a href="assets/surface-normals/basketball/d4rt-full.webp"><img loading="lazy" src="assets/surface-normals/basketball/d4rt-full.webp" width="2048" height="1080" alt="Basketball, frame 44, D4RT surface normals, full frame"></a></noscript><span class="normal-region" aria-hidden="true"></span></div></div></td>
+      <td><div class="normal-frame-stage"><div class="normal-view"><canvas data-method="2" width="640" height="338" role="img" aria-label="CROSSBOW surface normals, full frame"></canvas><noscript><a href="assets/surface-normals/basketball/crossbow-full.webp"><img loading="lazy" src="assets/surface-normals/basketball/crossbow-full.webp" width="2048" height="1080" alt="Basketball, frame 44, CROSSBOW surface normals, full frame"></a></noscript><span class="normal-region" aria-hidden="true"></span></div></div></td>
     </tr>
     <tr class="normal-row-detail">
-     <th scope="row">Matched crop</th>
-     <td><a class="normal-image" data-normal-method="input" data-normal-view="detail" href="assets/surface-normals/basketball/input-detail.webp" aria-label="Open Basketball, frame 44, RGB input, matched crop"><img src="assets/surface-normals/basketball/input-detail.webp" alt="Basketball, frame 44, RGB input, matched crop" width="288" height="324" loading="lazy" decoding="async"></a></td>
-     <td><a class="normal-image" data-normal-method="d4rt" data-normal-view="detail" href="assets/surface-normals/basketball/d4rt-detail.webp" aria-label="Open Basketball, frame 44, D4RT surface normals, matched crop"><img src="assets/surface-normals/basketball/d4rt-detail.webp" alt="Basketball, frame 44, D4RT surface normals, matched crop" width="288" height="324" loading="lazy" decoding="async"></a></td>
-     <td><a class="normal-image" data-normal-method="crossbow" data-normal-view="detail" href="assets/surface-normals/basketball/crossbow-detail.webp" aria-label="Open Basketball, frame 44, CROSSBOW surface normals, matched crop"><img src="assets/surface-normals/basketball/crossbow-detail.webp" alt="Basketball, frame 44, CROSSBOW surface normals, matched crop" width="288" height="324" loading="lazy" decoding="async"></a></td>
+      <th scope="row">Matched crop</th>
+      <td><div class="normal-view"><canvas data-method="0" data-detail width="288" height="324" role="img" aria-label="RGB input, matched crop"></canvas><noscript><a href="assets/surface-normals/basketball/input-detail.webp"><img loading="lazy" src="assets/surface-normals/basketball/input-detail.webp" width="288" height="324" alt="Basketball, frame 44, RGB input, matched crop"></a></noscript></div></td>
+      <td><div class="normal-view"><canvas data-method="1" data-detail width="288" height="324" role="img" aria-label="D4RT surface normals, matched crop"></canvas><noscript><a href="assets/surface-normals/basketball/d4rt-detail.webp"><img loading="lazy" src="assets/surface-normals/basketball/d4rt-detail.webp" width="288" height="324" alt="Basketball, frame 44, D4RT surface normals, matched crop"></a></noscript></div></td>
+      <td><div class="normal-view"><canvas data-method="2" data-detail width="288" height="324" role="img" aria-label="CROSSBOW surface normals, matched crop"></canvas><noscript><a href="assets/surface-normals/basketball/crossbow-detail.webp"><img loading="lazy" src="assets/surface-normals/basketball/crossbow-detail.webp" width="288" height="324" alt="Basketball, frame 44, CROSSBOW surface normals, matched crop"></a></noscript></div></td>
     </tr>
   </tbody>
  </table>
+ <div class="normal-controls" role="group" aria-label="Surface normal playback">
+  <button type="button" id="normal-toggle" aria-label="Play comparison" disabled><i aria-hidden="true"></i></button>
+  <div class="normal-timeline" style="--mark:91.48936170%">
+   <div class="normal-track" aria-hidden="true"><div class="normal-fill"></div><i class="normal-marker"></i><i class="normal-thumb"></i></div>
+   <input id="normal-scrub" type="range" min="0" max="47" step="1" value="0" aria-label="Comparison frame" aria-describedby="normal-marker-description" disabled>
+   <span id="normal-marker-description" hidden></span>
+  </div>
+  <output id="normal-frame" aria-live="off" for="normal-scrub">Frame 01 / 48</output>
+ </div>
  <p class="normal-status" role="status"></p>
+ <script type="application/json" id="normal-scene-data">
+{  "basketball":{"label":"Basketball","w":2048,"h":1080,"tile":640,"fullHeight":338,"detailX":176,"cw":288,"ch":324,"ref":43,"origins":[[710,756],[731,756],[751,756],[766,756],[778,756],[785,753],[791,746],[796,735],[803,724],[814,709],[828,690],[843,670],[858,652],[872,636],[887,621],[902,607],[918,598],[935,592],[953,586],[971,582],[986,580],[999,579],[1010,579],[1021,578],[1031,578],[1041,578],[1050,579],[1059,579],[1069,580],[1082,584],[1096,591],[1110,600],[1121,609],[1128,617],[1134,626],[1140,635],[1145,644],[1150,654],[1155,664],[1159,675],[1164,687],[1169,702],[1174,719],[1178,734],[1181,747],[1183,755],[1185,756],[1187,756]]},
+  "octopus":{"label":"Octopus","w":1920,"h":1080,"tile":640,"fullHeight":360,"detailX":168,"cw":306,"ch":367,"ref":0,"origins":[[691,562],[691,562],[690,561],[689,561],[689,561],[688,561],[688,560],[687,560],[687,560],[686,560],[686,560],[685,560],[685,559],[684,559],[684,559],[683,559],[683,558],[683,558],[683,557],[683,556],[684,555],[684,554],[685,553],[685,552],[685,551],[685,549],[685,548],[685,546],[685,544],[684,542],[684,540],[683,537],[682,535],[681,532],[680,530],[679,527],[678,524],[677,522],[676,519],[675,516],[674,513],[674,510],[673,508],[673,505],[673,502],[673,500],[672,497],[672,496]]},
+  "judo":{"label":"Judo","w":1434,"h":1080,"tile":640,"fullHeight":482,"detailX":234,"cw":172,"ch":275,"ref":38,"origins":[[628,759],[628,759],[628,759],[628,759],[628,759],[627,759],[627,759],[626,759],[625,759],[624,758],[622,758],[621,757],[620,757],[619,756],[617,756],[616,755],[614,755],[613,754],[612,754],[610,753],[610,753],[609,752],[608,752],[607,751],[606,750],[605,749],[604,748],[603,747],[603,745],[603,744],[607,743],[616,742],[629,740],[644,739],[659,737],[673,735],[687,733],[701,731],[714,729],[726,727],[737,726],[747,725],[755,725],[761,725],[764,725],[766,725],[767,725],[769,725]]},
+  "seagull":{"label":"Seagull","w":1920,"h":1080,"tile":640,"fullHeight":360,"detailX":60,"cw":522,"ch":626,"ref":11,"origins":[[882,311],[881,312],[880,313],[878,314],[876,315],[874,317],[873,318],[871,319],[869,320],[867,322],[866,323],[864,324],[862,325],[861,326],[859,327],[857,328],[855,329],[853,329],[852,329],[850,329],[848,329],[847,328],[845,327],[844,326],[843,325],[841,324],[839,322],[838,320],[836,318],[834,316],[831,313],[829,311],[827,308],[824,306],[821,304],[818,302],[815,301],[811,299],[808,298],[804,297],[800,296],[796,296],[792,296],[788,296],[784,296],[780,296],[776,297],[773,297]]},
+  "breakdance":{"label":"Breakdance","w":854,"h":480,"tile":640,"fullHeight":360,"detailX":224,"cw":192,"ch":231,"ref":10,"origins":[[324,0],[305,0],[280,0],[242,15],[234,30],[242,64],[264,85],[325,112],[370,135],[426,179],[453,206],[495,249],[474,249],[394,249],[321,249],[195,249],[158,223],[147,124],[183,97],[267,58],[304,42],[364,25],[384,13],[393,0],[378,0],[319,0],[289,0],[229,8],[214,28],[212,67],[226,93],[279,130],[310,143],[399,181],[426,201],[461,238],[472,249],[453,249],[421,249],[325,249],[281,235],[214,149],[213,115],[264,75],[288,66],[326,50],[341,37],[350,36]]},
+  "stairs":{"label":"Walking downstairs","w":1920,"h":1080,"tile":640,"fullHeight":360,"detailX":194,"cw":252,"ch":302,"ref":43,"origins":[[703,639],[706,643],[710,647],[713,651],[715,654],[716,656],[717,658],[719,661],[720,665],[722,672],[723,680],[724,688],[725,696],[724,702],[723,706],[722,709],[721,713],[720,717],[718,722],[717,726],[715,730],[712,735],[710,741],[707,747],[704,752],[701,758],[699,762],[696,765],[692,766],[689,767],[687,767],[685,767],[684,767],[684,767],[684,767],[685,767],[686,767],[689,768],[692,770],[695,772],[698,774],[702,776],[706,777],[710,778],[713,778],[714,778],[715,778],[715,778]]},
+  "dog":{"label":"Dog in a field","w":1920,"h":1080,"tile":640,"fullHeight":360,"detailX":162,"cw":315,"ch":378,"ref":0,"origins":[[432,497],[432,496],[431,496],[431,495],[431,494],[430,494],[430,493],[430,492],[430,491],[429,491],[429,490],[429,489],[429,488],[428,487],[428,486],[428,486],[428,485],[427,484],[427,483],[427,482],[427,481],[427,480],[427,480],[427,479],[427,478],[427,477],[427,477],[428,476],[428,475],[428,475],[429,474],[429,474],[430,473],[430,472],[431,472],[431,471],[432,470],[432,469],[433,468],[434,467],[434,466],[435,466],[435,465],[436,465],[436,466],[437,466],[437,467],[437,468]]}}
+ </script>
 </section><section class="film-section" id="film" aria-labelledby="film-heading">
   <div class="wrap"><div class="section-head"><div><p class="eyebrow">Project film</p>
     <h2 id="film-heading">Efficient Cross-gated 4D Representation Refinement <span class="title-term">Built On</span> Frozen Weights for <span class="title-term">High-Resolution Reconstruction</span></h2></div></div>
