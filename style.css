@@ -67,7 +67,7 @@ svg:not(.icon-library){display:block;flex:none;width:20px;height:20px;fill:none;
 .byline sup{margin-left:2px}
 .institutions{margin-top:7px;font-size:1rem;color:var(--secondary);text-wrap:balance}
 .internship{margin:4px auto 0;max-width:72ch;text-wrap:balance;font-size:.875rem;color:var(--muted)}
-.paper-intro{max-width:1040px;padding-block:clamp(32px,4vw,64px);border-bottom:1px solid var(--line)}
+.paper-intro{max-width:1040px;padding-block:clamp(24px,3.25vw,52px) clamp(32px,4vw,64px);border-bottom:1px solid var(--line)}
 .standfirst{max-width:62ch;margin-inline:auto;text-align:center;font-size:clamp(1.0625rem,1.45vw,1.375rem);font-weight:440;letter-spacing:-.018em;line-height:1.43;text-wrap:balance}
 .abstract{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(18px,4vw,60px);margin-top:clamp(32px,4.2vw,67px);align-items:start}
 .abstract h2{font-size:clamp(27px,2.4vw,38px);letter-spacing:-.04em;line-height:1.2}
@@ -233,7 +233,7 @@ footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  html{scroll-padding-top:68px}.mast-inner{min-height:56px;padding:7px 16px;gap:10px}.desktop-nav{display:none}.menu,.mobile-nav{display:grid}.menu{width:33px;height:33px}.paper-nav{margin-left:auto}
  .hero-wordmark{font-size:clamp(54px,11vw,75px)}.hero-title{margin-top:10px}.hero-head{margin-bottom:20px}.actions{margin-top:16px}.button{font-size:15px;padding:9px 14px;min-height:41px}.button.small{font-size:14px;min-height:34px;padding:7px 11px}
  .hero-screen,.film-figure video{border-radius:10px}.hero-figure figcaption{gap:5px;font-size:12px;align-items:start}.hero-figure figcaption span{text-align:right}
- .paper-intro{padding-block:29px}.byline{font-size:15px;margin-top:16px}.abstract{grid-template-columns:1fr;gap:12px}.abstract-copy{font-size:16px}
+ .paper-intro{padding-block:22px 29px}.byline{font-size:15px;margin-top:16px}.abstract{grid-template-columns:1fr;gap:12px}.abstract-copy{font-size:16px}
  .section,.film-section,.results-section{padding-block:42px}.paper-section{grid-template-columns:1fr;gap:9px}.section-head{margin-bottom:18px}.eyebrow{font-size:14px;margin-bottom:4px}
  .lab{width:calc(100% - 28px)}.scene-choices{gap:4px;margin-bottom:11px}
  .scene-loading{align-content:center;grid-template-rows:auto auto}.scene-loading::before{aspect-ratio:var(--frame-ratio);border-radius:7px}
