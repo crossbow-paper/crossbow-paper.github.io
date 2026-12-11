@@ -15,6 +15,21 @@
     if (!('IntersectionObserver' in window)) { changed(true); return; }
     new IntersectionObserver(entries => changed(entries[entries.length - 1].isIntersecting), {rootMargin: margin}).observe(element);
   }
+  const davisGallery = $('#davis-gallery');
+  if (davisGallery) {
+    davisGallery.addEventListener('load', () => {
+      const content = davisGallery.contentDocument?.querySelector('main');
+      if (!content) return;
+      const fit = () => {
+        davisGallery.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px';
+      };
+      fit();
+      new davisGallery.contentWindow.ResizeObserver(fit).observe(content);
+    });
+    inView(davisGallery, nearby => {
+      if (nearby && !davisGallery.hasAttribute('src')) davisGallery.src = davisGallery.dataset.src;
+    }, '220px 0px');
+  }
   const hero = $('#hero-video'), heroButton = $('#hero-toggle');
   let heroWanted = !reducedMotion.matches, heroVisible = false;
   function syncHero() {

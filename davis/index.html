@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CROSSBOW · DAVIS Gaussian point maps and 3D tracking</title>
+  <link rel="stylesheet" href="theme.css">
+  <script defer src="assets/fzstd.min.js"></script>
+  <script defer src="assets/cloud-codec.js"></script>
+  <script defer src="assets/renderer.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<main aria-label="DAVIS reconstructions">
+  <nav class="scenes" aria-label="Scenes">
+    <button type="button" id="previous" class="round chevron previous" aria-label="Previous scene"></button>
+    <div class="scene-list"><button class="scene" type="button" data-scene="breakdance-flare" data-aspect="854 / 480" aria-pressed="false" aria-label="Breakdance"><img src="assets/thumbs/breakdance-flare.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="bear" data-aspect="854 / 480" aria-pressed="false" aria-label="Bear"><img src="assets/thumbs/bear.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="train" data-aspect="854 / 480" aria-pressed="false" aria-label="Model train"><img src="assets/thumbs/train.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="blackswan" data-aspect="854 / 480" aria-pressed="false" aria-label="Black swan"><img src="assets/thumbs/blackswan.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="dogs-scale" data-aspect="854 / 480" aria-pressed="false" aria-label="Puppies"><img src="assets/thumbs/dogs-scale.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="horsejump-high" data-aspect="854 / 480" aria-pressed="false" aria-label="Horse jump"><img src="assets/thumbs/horsejump-high.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="flamingo" data-aspect="854 / 480" aria-pressed="false" aria-label="Flamingos"><img src="assets/thumbs/flamingo.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="camel" data-aspect="854 / 480" aria-pressed="false" aria-label="Camel"><img src="assets/thumbs/camel.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="judo" data-aspect="854 / 480" aria-pressed="false" aria-label="Judo"><img src="assets/thumbs/judo.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="lindy-hop" data-aspect="854 / 480" aria-pressed="false" aria-label="Swing dance"><img src="assets/thumbs/lindy-hop.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="swing" data-aspect="854 / 480" aria-pressed="false" aria-label="Playground swing"><img src="assets/thumbs/swing.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="stroller" data-aspect="854 / 480" aria-pressed="false" aria-label="Stroller"><img src="assets/thumbs/stroller.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="rollerblade" data-aspect="854 / 480" aria-pressed="false" aria-label="Rollerblading"><img src="assets/thumbs/rollerblade.webp" width="216" height="122" alt=""></button>
+      <button class="scene" type="button" data-scene="dance-twirl" data-aspect="854 / 480" aria-pressed="false" aria-label="Street dancer"><img src="assets/thumbs/dance-twirl.webp" width="216" height="122" alt=""></button></div>
+    <button type="button" id="next" class="round chevron" aria-label="Next scene"></button>
+  </nav>
+  <div class="comparison" id="comparison" aria-busy="true" aria-label="Synchronized input and reconstruction">
+    <figure class="input-panel">
+      <figcaption>RGB input</figcaption>
+      <div class="stage"><button type="button" id="play" aria-label="Play synchronized playback" disabled><canvas id="rgb" aria-hidden="true"></canvas></button><img class="poster" alt=""></div>
+    </figure>
+    <figure class="cloud-panel">
+      <figcaption>CROSSBOW</figcaption>
+      <div class="stage">
+        <canvas id="cloud" tabindex="0" aria-label="CROSSBOW reconstruction. Use arrow keys to orbit, plus and minus to zoom, and Home to reset."></canvas><img class="poster" alt="">
+      </div>
+    </figure>
+  </div>
+  <div class="timeline" role="group" aria-label="Synchronized timeline">
+    <input type="range" id="scrub" min="0" max="47" value="0" aria-label="Frame" disabled>
+    <output id="frame" for="scrub">Frame 01 / 48</output>
+  </div>
+  <p id="status" role="status">Loading example…</p>
+</main>
+</body>
+</html>

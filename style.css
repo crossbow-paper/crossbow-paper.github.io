@@ -119,6 +119,11 @@ h3{font-size:clamp(20px,1.62vw,26px);letter-spacing:-.025em;line-height:1.23}
 .tool:enabled:hover{border-color:#7194c1}.tool svg{width:17px;height:17px}
 .switch{display:inline-block;width:22px;height:13px;border-radius:10px;background:#858b90;position:relative}.switch::after{content:"";position:absolute;top:2px;left:2px;width:9px;height:9px;background:white;border-radius:50%}.tool[aria-pressed=true] .switch{background:#1a73e8}.tool[aria-pressed=true] .switch::after{left:11px}
 .lab-status:not(:empty),#film-status:not(:empty){margin-top:7px;color:#4b535b;font-size:14px}
+.additional-results{margin-top:clamp(36px,4vw,64px);padding-top:clamp(26px,3.2vw,48px);border-top:1px solid var(--line)}
+.additional-results h3{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.038em;margin:0 0 clamp(13px,1.5vw,21px)}
+.davis-slot{container-type:inline-size}
+#davis-gallery{display:block;width:100%;height:calc(28.1cqw + 144px);border:0}
+@container (max-width:440px){#davis-gallery{height:calc(112.4cqw + 154px)}}
 .results-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-top:16px;font-size:14px;color:var(--muted)}
 .results-caption p{max-width:71ch}.result-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center;flex:none}
 .text-link{background:none;color:var(--blue);border:0;padding:0;font-size:15px;line-height:1.4}.text-link:hover{text-decoration:underline;text-underline-offset:3px}

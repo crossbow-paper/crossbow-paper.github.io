@@ -14,7 +14,7 @@
   <title>CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction</title>
   <link rel="icon" href="assets/bow-emoji.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="explorer/viewer_assets/vendor/typography.css">
-  <link rel="stylesheet" href="style.css?v=30e8652576">
+  <link rel="stylesheet" href="style.css?v=60e7043aac">
   <noscript><style>.scene-loading{display:none}</style></noscript>
   <script defer src="explorer/viewer_assets/vendor/fzstd.min.js"></script>
   <script defer src="explorer/viewer_assets/vendor/fflate.min.js"></script>
@@ -26,7 +26,7 @@
   <script defer src="depth-sweep.js"></script>
   <script defer src="surface-normals.js?v=b22d5b0544"></script>
   <script defer src="architecture-motion.js?v=9ad22f7afb"></script>
-  <script defer src="project.js?v=960aad8388" data-frame-revision="0d10e107f0"></script>
+  <script defer src="project.js?v=f54a2c7b77" data-frame-revision="0d10e107f0"></script>
 </head>
 <body><a class="skip" href="#main">Skip to research</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
@@ -135,6 +135,12 @@
   <p class="sr-only" id="geometry-help">Drag to orbit or use the arrow keys when a canvas is focused. Scroll or pinch to zoom. Press Home to reset both views.</p>
   <noscript><p class="fallback">Enable JavaScript for interactive playback, or <a href="media/crossbow-film.mp4?v=49ce24fb60">watch the research film</a>.</p></noscript>
  </div>
+ <section class="additional-results wrap" id="additional-results" aria-labelledby="additional-results-heading">
+  <h3 id="additional-results-heading">Additional results</h3>
+  <div class="davis-slot">
+   <iframe id="davis-gallery" title="Interactive DAVIS reconstructions and 3D tracks" data-src="davis/index.html"></iframe>
+  </div>
+ </section>
 </section><section id="method" class="section wrap" aria-labelledby="method-heading">
   <div class="section-head"><div><p class="eyebrow">Method</p><h2 id="method-heading">Refining a frozen 4D model</h2></div></div>
   <figure class="method-figure" data-architecture-motion>
