@@ -64,6 +64,8 @@ svg:not(.icon-library){display:block;flex:none;width:20px;height:20px;fill:none;
 .byline{margin:22px auto 0;font-size:clamp(16px,1.3vw,20px);font-weight:500;line-height:1.5;text-wrap:balance}
 .byline span,.institutions span{white-space:nowrap}
 .author-block sup{font-size:.67em;line-height:0;vertical-align:super}
+.byline a{color:inherit;text-decoration:none;text-underline-offset:.2em}
+.byline a:focus-visible{text-decoration:underline var(--action) 1px}
 .byline sup{margin-left:2px}
 .institutions{margin-top:7px;font-size:1rem;color:var(--secondary);text-wrap:balance}
 .internship{margin:4px auto 0;max-width:72ch;text-wrap:balance;font-size:.875rem;color:var(--muted)}
